@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izaekiel Moonveil</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8cc80;
+  --gold-dim:    #7a5f28;
+  --gold-glow:   rgba(201,168,76,0.15);
+  --cream:       #f5f0e8;
+  --ink:         #0e0d0b;
+  --ink2:        #1c1a15;
+  --ink3:        #2e2b22;
+  --white:       #fafaf7;
+  --muted:       #7a7060;
+  --border:      rgba(201,168,76,0.25);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 28px; height: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9998;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ── DECORATIVE LINES ── */
+.deco-line {
+  position: fixed;
+  background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+  width: 1px;
+  height: 100vh;
+  top: 0;
+  opacity: 0.3;
+}
+.deco-line.left  { left: 40px; }
+.deco-line.right { right: 40px; }
+
+/* ── WRAPPER ── */
+.wrapper {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── HERO ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0 56px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-ornament {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeDown 0.8s ease both;
+}
+
+/* ── HERO NAME BLOCK ── */
+.name-hero-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 8px;
+  animation: fadeIn 1s ease 0.2s both;
+}
+
+.name-big {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(44px, 13vw, 72px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(201,168,76,0.2);
+}
+
+.name-side-left,
+.name-side-right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 4px;
+}
+
+.name-side-left { align-items: flex-end; }
+.name-side-right { align-items: flex-start; }
+
+.side-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.side-text.italic {
+  font-style: italic;
+  color: var(--gold);
+  text-transform: none;
+  letter-spacing: 0.1em;
+}
+
+.name-moonveil {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 24px);
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  animation: fadeIn 1s ease 0.35s both;
+}
+
+/* ── NAME TITLE (kept for compatibility) ── */
+.name-wrap { display: none; }
+
+.divider-hero {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px auto;
+  width: 200px;
+  animation: fadeIn 1s ease 0.5s both;
+}
+.divider-hero::before, .divider-hero::after {
+  content: ''; flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dim));
+}
+.divider-hero::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+.divider-hero span {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  animation: fadeUp 0.8s ease 0.6s both;
+  max-width: 340px;
+}
+
+/* ── WORD FAV BANNER ── */
+.word-banner {
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 40px 0;
+  position: relative;
+  animation: fadeIn 1s ease 0.7s both;
+}
+
+.word-ticker {
+  display: flex; gap: 48px;
+  white-space: nowrap;
+  animation: ticker 18s linear infinite;
+  width: max-content;
+}
+
+.word-ticker span {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+}
+
+.word-ticker .gold {
+  color: var(--gold);
+  font-style: normal;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── SECTIONS ── */
+.section {
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.section-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold-dim);
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.section-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ── ABOUT CARD ── */
+.about-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--cream);
+  font-weight: 300;
+}
+
+.about-text em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+/* ── TRAIT CHIPS ── */
+.chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 12px;
+}
+
+.chip {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  background: rgba(201,168,76,0.04);
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.chip:hover {
+  background: var(--gold-glow);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── DETAIL ROWS ── */
+.detail-list {
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.detail-row {
+  display: flex; gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  align-items: flex-start;
+}
+
+.detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.detail-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 22px;
+  text-align: center;
+  filter: sepia(1) brightness(0.8);
+}
+
+.detail-key {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  min-width: 90px;
+  margin-top: 2px;
+}
+
+.detail-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+/* ── LANGUAGE BARS ── */
+.lang-list { display: flex; flex-direction: column; gap: 14px; }
+
+.lang-item { display: flex; flex-direction: column; gap: 6px; }
+
+.lang-header { display: flex; justify-content: space-between; }
+
+.lang-name {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--cream);
+}
+
+.lang-level {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold-dim);
+}
+
+.lang-track {
+  height: 1px;
+  background: rgba(201,168,76,0.15);
+  position: relative;
+  border-radius: 1px;
+}
+
+.lang-fill {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  border-radius: 1px;
+  position: absolute; left: 0; top: 0;
+  animation: langGrow 1.2s ease both;
+}
+
+@keyframes langGrow { from { width: 0 !important; } }
+
+/* ── FAVORITE CARD ── */
+.fav-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fav-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: rgba(201,168,76,0.02);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.fav-card:hover {
+  background: rgba(201,168,76,0.06);
+  border-color: var(--gold);
+}
+
+.fav-card::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 60px; height: 60px;
+  background: radial-gradient(circle, var(--gold-glow), transparent);
+  pointer-events: none;
+}
+
+.fav-emoji { font-size: 22px; margin-bottom: 10px; display: block; }
+
+.fav-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.fav-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--cream);
+  line-height: 1.4;
+}
+
+/* ── QUOTE FOOTER ── */
+.quote-block {
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  animation: fadeIn 1s ease both;
+}
+
+.quote-block::before, .quote-block::after {
+  content: '⸻';
+  display: block;
+  color: var(--gold-dim);
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+.quote-block::after { margin-top: 20px; margin-bottom: 0; }
+
+.quote-main {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(12px, 3vw, 15px);
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.quote-jp {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── PAGE FOOTER ── */
+.page-footer {
+  text-align: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.page-footer p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-ind {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  z-index: 100;
+  transition: width 0.1s;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* staggered sections */
+.section:nth-child(1) { animation-delay: 0.5s; }
+.section:nth-child(2) { animation-delay: 0.65s; }
+.section:nth-child(3) { animation-delay: 0.8s; }
+.section:nth-child(4) { animation-delay: 0.95s; }
+.section:nth-child(5) { animation-delay: 1.1s; }
+
+/* ── MOBILE ── */
+@media (max-width: 500px) {
+  .deco-line { display: none; }
+  .fav-grid { grid-template-columns: 1fr; }
+  .detail-key { min-width: 80px; font-size: 9px; }
+  .wrapper { padding: 0 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+<div class="scroll-ind" id="scrollBar"></div>
+<div class="deco-line left"></div>
+<div class="deco-line right"></div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ornament">✦ &nbsp; izaekiel moonveil &nbsp; ✦</div>
+
+    <div class="name-hero-block">
+      <div class="name-side-left">
+        <span class="side-text">persona</span>
+        <span class="side-text italic">non grata</span>
+      </div>
+      <div class="name-big">Izaekiel</div>
+      <div class="name-side-right">
+        <span class="side-text">panggilnya</span>
+        <span class="side-text italic">Kiel —</span>
+      </div>
+    </div>
+
+    <div class="name-moonveil">Moonveil</div>
+
+    <div class="divider-hero"><span>✦</span></div>
+
+    <p class="tagline">somewhere between fiction and reality,<br>still figuring out the plot.</p>
+  </div>
+
+  <!-- TICKER -->
+  <div class="word-banner">
+    <div class="word-ticker">
+      <span class="gold">Supercalifragilisticexpialidocious</span>
+      <span>✦</span>
+      <span>Guuzen No Kiseki</span>
+      <span>✦</span>
+      <span class="gold">Supercalifragilisticexpialidocious</span>
+      <span>✦</span>
+      <span>Guuzen No Kiseki</span>
+      <span>✦</span>
+      <span class="gold">Supercalifragilisticexpialidocious</span>
+      <span>✦</span>
+      <span>Guuzen No Kiseki</span>
+      <span>✦</span>
+      <span class="gold">Supercalifragilisticexpialidocious</span>
+      <span>✦</span>
+      <span>Guuzen No Kiseki</span>
+      <span>✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">About</span>
+      <div class="section-line"></div>
+    </div>
+    <p class="about-text">
+      Tipe orang yang bisa ketawa lepas di keramaian,
+      tapi juga betah banget sendirian sama playlist dan pikiran sendiri.
+      <em>Classic ambivert.</em> Gampang excited soal hal random yang sebenernya ga penting-penting amat —
+      terus lagi bad mood pun, satu hal kecil yang menarik perhatian
+      bisa langsung bikin mood balik lagi. Overthinker?
+      <em>sudah pasti.</em> Tapi entah kenapa masih bisa fun dan bikin suasana rame.
+      Contradictory? yeah. tapi justru itu yang bikin seru.
+    </p>
+    <div class="chips" style="margin-top:20px;">
+      <span class="chip">Easily Excited</span>
+      <span class="chip">Overthinker</span>
+      <span class="chip">Mood Swing ↕</span>
+      <span class="chip">Gampang Ke-Distract</span>
+      <span class="chip">Ambivert</span>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Info</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="detail-list">
+      <div class="detail-row">
+        <div class="detail-icon">🎵</div>
+        <div class="detail-key">Hobi</div>
+        <div class="detail-val">Nyanyi — pop JP, KR, EN. semua masuk, semua dinyanyiin.</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">🍞</div>
+        <div class="detail-key">Fav Food</div>
+        <div class="detail-val">Roti Bakar Rasa Keju 👁️👄👁️</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">✦</div>
+        <div class="detail-key">Alias</div>
+        <div class="detail-val">Kiel / Izaekiel</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Language</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="lang-list">
+      <div class="lang-item">
+        <div class="lang-header">
+          <span class="lang-name">Bahasa Indonesia</span>
+          <span class="lang-level">bahasa ibu</span>
+        </div>
+        <div class="lang-track"><div class="lang-fill" style="width:99%"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-header">
+          <span class="lang-name">English</span>
+          <span class="lang-level">enough</span>
+        </div>
+        <div class="lang-track"><div class="lang-fill" style="width:73%; animation-delay:0.2s"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-header">
+          <span class="lang-name">日本語</span>
+          <span class="lang-level">suka aja ehe</span>
+        </div>
+        <div class="lang-track"><div class="lang-fill" style="width:52%; animation-delay:0.4s"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAVORITES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Currently Into</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="fav-grid">
+      <div class="fav-card">
+        <span class="fav-emoji">🎵</span>
+        <div class="fav-label">Music Genre</div>
+        <div class="fav-value">J-Pop · K-Pop · Pop</div>
+      </div>
+      <div class="fav-card">
+        <span class="fav-emoji">🍞</span>
+        <div class="fav-label">Snack</div>
+        <div class="fav-value">Roti Bakar Keju.</div>
+      </div>
+      <div class="fav-card">
+        <span class="fav-emoji">🌸</span>
+        <div class="fav-label">Sakura</div>
+        <div class="fav-value">Vintage · Moody · Gold</div>
+      </div>
+      <div class="fav-card">
+        <span class="fav-emoji">✦</span>
+        <div class="fav-label"></div>
+        <div class="fav-value" style="font-size:12px; letter-spacing:0.02em;">Supercalifragilistic­expialidocious - 偶然の奇跡 </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-block section">
+    <div class="quote-main">SUPERCALIFRAGILISTICEXPIALIDOCIOUS</div>
+    <div class="quote-jp">偶然の奇跡 — guuzen no kiseki</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <p>© Izaekiel · Supercalifragilisticexpialidocious</p>
+  </div>
+
+</div>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx - 4 + 'px';
+  cur.style.top  = my - 4 + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) *.12;
+  ring.style.left = rx - 14 + 'px';
+  ring.style.top  = ry - 14 + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, .chip, .fav-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.style.transform = 'scale(2.5)');
+  el.addEventListener('mouseleave', () => cur.style.transform = 'scale(1)');
+});
+
+// Scroll bar
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scrollBar').style.width = pct + '%';
+});
+
+// Intersection observer for section animations
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.section').forEach(s => {
+  s.style.opacity = '0';
+  s.style.transform = 'translateY(20px)';
+  s.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  obs.observe(s);
+});
+</script>
+</body>
+</html>
